@@ -1,0 +1,8 @@
+aws_region        = "eu-west-1"
+vpc_cidr          = "10.0.0.0/16"
+subnet_cidr       = "10.0.1.0/24"
+availability_zone = "eu-west-1a"
+env_prefix        = "dev"
+my_ip             = "YOUR_IP/32"
+public_key_path   = "~/.ssh/id_rsa.pub"
+instance_type     = "t2.micro"

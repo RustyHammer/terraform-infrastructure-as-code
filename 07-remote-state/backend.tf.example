@@ -1,0 +1,19 @@
+terraform {
+  backend "s3" {
+    bucket         = "my-terraform-state-bucket"
+    key            = "myapp/terraform.tfstate"
+    region         = "eu-west-1"
+    encrypt        = true
+    dynamodb_table = "terraform-lock"
+  }
+}
+
+# Notes:
+# - The S3 bucket must exist BEFORE running terraform init
+# - The DynamoDB table must exist BEFORE running terraform init
+# - "key" is the path inside the bucket — use a unique key per project/environment
+# - Enable versioning on the S3 bucket for state recovery
+# - Each environment should have its own state file:
+#     dev:     myapp/dev/terraform.tfstate
+#     staging: myapp/staging/terraform.tfstate
+#     prod:    myapp/prod/terraform.tfstate
